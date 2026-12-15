@@ -1,0 +1,4 @@
+[project]
+name="payment"
+version="1.0"
+dependencies=["six==1.17.0"]
