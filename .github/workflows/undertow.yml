@@ -22,10 +22,12 @@ jobs:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
+      actions: read
+      pull-requests: read
     concurrency:
       group: undertow-review-${{ github.event.pull_request.number }}
       cancel-in-progress: true
-    uses: alpercandemir/undertow/.github/workflows/review.yml@d92cedfcf7250620af6d13130cf3026f75df93ce
+    uses: alpercandemir/undertow/.github/workflows/review.yml@9b428857bacc80c869c18c2285dd84bbe49e3265
 
   adopt:
     if: github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
@@ -33,7 +35,7 @@ jobs:
     concurrency:
       group: undertow-adopt-${{ github.repository }}
       cancel-in-progress: false
-    uses: alpercandemir/undertow/.github/workflows/adopt.yml@d92cedfcf7250620af6d13130cf3026f75df93ce
+    uses: alpercandemir/undertow/.github/workflows/adopt.yml@9b428857bacc80c869c18c2285dd84bbe49e3265
     with:
       finding: ${{ inputs.finding }}
       choice: ${{ inputs.choice }}
