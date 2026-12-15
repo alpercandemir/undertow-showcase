@@ -1,4 +1,2 @@
 def fee(amount: int) -> int:
-    if amount > 100:
-        return 0
-    return 5
+    return 0 if amount >= 100 else 5
