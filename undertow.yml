@@ -1,0 +1,6 @@
+version: 1
+name: query
+javascript: {module: ./search.mjs, export: query}
+cases:
+  empty: [{}]
+  custom: [{q: "specific"}]
