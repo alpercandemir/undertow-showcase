@@ -1,0 +1,1 @@
+export function live(x: boolean) { return x }
