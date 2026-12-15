@@ -1,1 +1,1 @@
-def f(x: int): return x
+def f(x: int): return x or False
