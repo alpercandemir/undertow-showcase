@@ -1,0 +1,4 @@
+version: 1
+name: fees
+javascript: {module: ./fee.ts, export: fee}
+cases: {below: [99], threshold: [100], above: [101]}
